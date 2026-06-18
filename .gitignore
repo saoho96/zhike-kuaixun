@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deploy debug scripts (contain server credentials)
+deploy/debug_*.py
+deploy/fix_*.py
+deploy/check_*.py
+deploy/diagnose.py
+deploy/final_*.py
+deploy/verify.py
+deploy/deploy.py
+
+# Logs
+*.log
+logs/

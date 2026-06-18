@@ -1,0 +1,145 @@
+<!--pages/detail/detail.wxml - 详情页-->
+<view class="page-container" wx:if="{{!loading && detail}}">
+  <!-- 新闻详情 -->
+  <view class="detail-wrap" wx:if="{{type === 'news'}}">
+    <!-- 标题 -->
+    <text class="detail-title">{{detail.title}}</text>
+
+    <!-- 元信息 -->
+    <view class="detail-meta">
+      <text class="meta-source">{{detail.source || '智科快讯'}}</text>
+      <text class="meta-time">{{detail.pub_time_formatted || ''}}</text>
+      <text class="meta-views">{{detail.view_count || 0}}阅读</text>
+    </view>
+
+    <!-- 重大动态标记 -->
+    <view class="breaking-flag" wx:if="{{detail.is_breaking === 1}}">
+      <text>🚨 重大动态</text>
+    </view>
+
+    <!-- 封面图 -->
+    <image class="detail-cover" wx:if="{{detail.cover}}" src="{{detail.cover}}" mode="widthFix" />
+
+    <!-- 摘要 -->
+    <view class="detail-summary" wx:if="{{detail.summary}}">
+      <text class="summary-label">摘要：</text>
+      <text class="summary-text">{{detail.summary}}</text>
+    </view>
+
+    <!-- 原文跳转提示 -->
+    <view class="original-tip" bindtap="onOriginalTap">
+      <text class="original-icon">🔗</text>
+      <text class="original-text">点击查看原文</text>
+      <text class="original-arrow">›</text>
+    </view>
+
+    <!-- 版权声明 -->
+    <view class="copyright">
+      <text>本文来源于网络，版权归原作者所有。如有侵权，请联系我们删除。</text>
+    </view>
+  </view>
+
+  <!-- 专栏详情 -->
+  <view class="detail-wrap" wx:if="{{type === 'column'}}">
+    <!-- VIP锁定提示 -->
+    <view class="vip-lock" wx:if="{{isVipLocked}}">
+      <text class="vip-lock-icon">🔒</text>
+      <text class="vip-lock-title">VIP专享内容</text>
+      <text class="vip-lock-desc">开通VIP即可阅读全文及所有专栏内容</text>
+      <view class="vip-btn" bindtap="onVipTap">
+        <text>开通VIP</text>
+      </view>
+    </view>
+
+    <!-- 作者信息 -->
+    <view class="author-bar">
+      <image class="author-avatar" src="{{detail.author_avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="author-info">
+        <text class="author-name">{{detail.author || '匿名作者'}}</text>
+        <text class="author-bio">{{detail.author_bio || ''}}</text>
+      </view>
+      <view class="vip-badge" wx:if="{{detail.is_vip === 1}}">
+        <text>VIP</text>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <text class="detail-title">{{detail.title}}</text>
+
+    <!-- 发布时间 -->
+    <view class="detail-meta">
+      <text class="meta-time">{{detail.pub_time_formatted || ''}}</text>
+      <text class="meta-views">{{detail.view_count || 0}}阅读</text>
+    </view>
+
+    <!-- 正文（VIP锁定时不显示或只显示摘要） -->
+    <view class="column-body" wx:if="{{!isVipLocked}}">
+      <text class="column-content">{{detail.content || detail.summary || ''}}</text>
+    </view>
+
+    <view class="column-body locked" wx:if="{{isVipLocked}}">
+      <text class="column-content-blur">{{detail.summary || '此处为VIP专享内容，开通VIP后可读全文。'}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar safe-bottom">
+    <view class="action-item" bindtap="onFavoriteTap">
+      <text class="action-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+      <text class="action-text {{isFavorited ? 'active' : ''}}">收藏</text>
+    </view>
+    <view class="action-item" bindtap="onLikeTap">
+      <text class="action-icon">{{isLiked ? '👍' : '👍🏻'}}</text>
+      <text class="action-text">{{detail.like_count || 0}}</text>
+    </view>
+    <view class="action-item" bindtap="onShareTap">
+      <text class="action-icon">📤</text>
+      <text class="action-text">分享</text>
+    </view>
+    <view class="action-item" bindtap="onOriginalTap">
+      <text class="action-icon">🔗</text>
+      <text class="action-text">原文</text>
+    </view>
+  </view>
+
+  <!-- 相关推荐 -->
+  <view class="related-section" wx:if="{{relatedList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">相关推荐</text>
+    </view>
+    <view
+      class="related-item"
+      wx:for="{{relatedList}}"
+      wx:key="id"
+      bindtap="onRelatedTap"
+      data-id="{{item.id}}"
+    >
+      <text class="related-title text-ellipsis-2">{{item.title}}</text>
+      <text class="related-source">{{item.source || ''}}</text>
+    </view>
+  </view>
+
+  <!-- 分享菜单 -->
+  <view class="share-mask" wx:if="{{showShareMenu}}" bindtap="onCloseShare">
+    <view class="share-panel" catchtap="">
+      <view class="share-title">分享给好友</view>
+      <button class="share-btn" open-type="share">
+        <text class="share-icon">💬</text>
+        <text>微信好友</text>
+      </button>
+      <view class="share-cancel" bindtap="onCloseShare">取消</view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-page" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 错误状态 -->
+<view class="empty-state" wx:if="{{!loading && !detail}}">
+  <text class="empty-icon">😕</text>
+  <text class="empty-text">内容加载失败</text>
+</view>

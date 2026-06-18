@@ -1,0 +1,95 @@
+<!--pages/category/category.wxml - 分类页-->
+<view class="page-container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'news' ? 'active' : ''}}" bindtap="onTabChange" data-tab="news">
+      <text>资讯</text>
+      <view class="tab-underline" wx:if="{{activeTab === 'news'}}"></view>
+    </view>
+    <view class="tab-item {{activeTab === 'columns' ? 'active' : ''}}" bindtap="onTabChange" data-tab="columns">
+      <text>专栏</text>
+      <view class="tab-underline" wx:if="{{activeTab === 'columns'}}"></view>
+    </view>
+  </view>
+
+  <!-- 分类横向滚动 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="cat-tag {{activeCategory === index ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="onCategoryTap"
+      data-index="{{index}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 资讯列表 -->
+  <view class="content-area" wx:if="{{activeTab === 'news'}}">
+    <view
+      class="news-item card"
+      wx:for="{{newsList}}"
+      wx:key="id"
+      bindtap="onNewsTap"
+      data-id="{{item.id}}"
+    >
+      <view class="news-left">
+        <text class="news-title text-ellipsis-2">{{item.title}}</text>
+        <view class="news-meta">
+          <text class="meta-source">{{item.source || '智科快讯'}}</text>
+          <text class="meta-time">{{item.pub_time_formatted || ''}}</text>
+        </view>
+      </view>
+      <image class="news-cover" wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" />
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-wrap" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && newsList.length > 0}}">
+      <text>— 已经到底了 —</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && newsList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">该分类暂无资讯</text>
+    </view>
+  </view>
+
+  <!-- 专栏列表 -->
+  <view class="content-area" wx:if="{{activeTab === 'columns'}}">
+    <view
+      class="column-card card"
+      wx:for="{{columnList}}"
+      wx:key="id"
+      bindtap="onColumnTap"
+      data-id="{{item.id}}"
+    >
+      <view class="column-header">
+        <image class="column-avatar" src="{{item.author_avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="column-author-info">
+          <text class="column-author">{{item.author || '匿名作者'}}</text>
+          <text class="column-date">{{item.pub_time_formatted || ''}}</text>
+        </view>
+        <view class="column-vip-badge" wx:if="{{item.is_vip === 1}}">
+          <text>VIP</text>
+        </view>
+      </view>
+      <text class="column-title">{{item.title}}</text>
+      <text class="column-summary text-ellipsis-2">{{item.summary || ''}}</text>
+      <view class="column-footer">
+        <text class="column-views">{{item.view_count || 0}}阅读</text>
+        <text class="column-likes">{{item.like_count || 0}}赞</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && columnList.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无专栏内容</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+# deploy/crontab.txt - 定时任务配置
+# 使用方法：crontab -e，然后粘贴下面的任务
+
+# 每30分钟执行一次新闻采集
+*/30 * * * * cd /var/www/zhike-kuaixun/scripts && /usr/bin/python3 fetch_news.py >> /tmp/zhike_fetch.log 2>&1
+
+# 每天早8:00推送（需先在微信小程序后台申请订阅消息模板）
+0 8 * * * cd /var/www/zhike-kuaixun/scripts && /usr/bin/python3 push_news.py morning >> /tmp/zhike_push.log 2>&1
+
+# 每天晚19:00推送
+0 19 * * * cd /var/www/zhike-kuaixun/scripts && /usr/bin/python3 push_news.py evening >> /tmp/zhike_push.log 2>&1
+
+# 每天凌晨2:00清理30天前的采集日志
+0 2 * * * cd /var/www/zhike-kuaixun && mysql -u root -pPASSWORD zhike_kuaixun -e "DELETE FROM fetch_logs WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)" >> /tmp/zhike_db.log 2>&1
+
+# 每天凌晨3:00更新 sitemap.xml（调用后台API）
+0 3 * * * curl -s https://your-domain.com/api/admin/sitemap > /dev/null 2>&1

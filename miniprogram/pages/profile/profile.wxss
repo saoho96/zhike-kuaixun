@@ -1,0 +1,358 @@
+/* pages/profile/profile.wxss - 个人中心样式 */
+
+.page-container {
+  padding-bottom: 40rpx;
+}
+
+/* 未登录提示 */
+.login-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx 60rpx;
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.login-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  margin-bottom: 24rpx;
+}
+
+.login-title {
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.login-desc {
+  color: rgba(255,255,255,0.8);
+  font-size: 26rpx;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  background: #fff;
+  color: #2563EB;
+  border: none;
+  border-radius: 40rpx;
+  padding: 20rpx 80rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 32rpx;
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.user-name {
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+
+.vip-tag {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  font-weight: bold;
+}
+
+.user-id {
+  color: rgba(255,255,255,0.7);
+  font-size: 24rpx;
+}
+
+/* 功能Tab */
+.profile-tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.profile-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #6B7280;
+  position: relative;
+}
+
+.profile-tab.active {
+  color: #2563EB;
+  font-weight: bold;
+}
+
+.profile-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: #2563EB;
+  border-radius: 3rpx;
+}
+
+/* 列表区域 */
+.list-area {
+  padding: 0 24rpx;
+  background: #fff;
+}
+
+.list-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-title {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.list-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 推送设置 */
+.settings-section {
+  margin-top: 16rpx;
+  background: #fff;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 16rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: #374151;
+}
+
+/* VIP会员入口 */
+.vip-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16rpx 24rpx;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  border-radius: 16rpx;
+}
+
+.vip-left {
+  display: flex;
+  align-items: center;
+}
+
+.vip-icon {
+  font-size: 44rpx;
+  margin-right: 16rpx;
+}
+
+.vip-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.vip-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #92400E;
+}
+
+.vip-desc {
+  font-size: 22rpx;
+  color: #92400E;
+  margin-top: 4rpx;
+}
+
+.vip-arrow {
+  font-size: 36rpx;
+  color: #92400E;
+}
+
+/* 其他设置 */
+.other-section {
+  margin: 16rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.other-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.other-item:last-child {
+  border-bottom: none;
+}
+
+.other-label {
+  font-size: 28rpx;
+  color: #374151;
+}
+
+.other-arrow {
+  font-size: 32rpx;
+  color: #9CA3AF;
+}
+
+/* VIP开通面板 */
+.vip-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vip-panel {
+  background: #fff;
+  width: 100%;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 32rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.vip-panel-title {
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 32rpx;
+}
+
+.vip-plans {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.vip-plan {
+  flex: 1;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 16rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  position: relative;
+}
+
+.vip-plan.recommend {
+  border-color: #F59E0B;
+  background: #FFFBEB;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -2rpx;
+  right: -2rpx;
+  background: #F59E0B;
+  color: #fff;
+  font-size: 18rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 0 14rpx 0 8rpx;
+}
+
+.plan-name {
+  display: block;
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 12rpx;
+}
+
+.plan-price {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #111827;
+}
+
+.plan-unit {
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+.plan-original {
+  display: block;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  text-decoration: line-through;
+  margin-top: 8rpx;
+}
+
+.vip-close {
+  text-align: center;
+  padding: 24rpx;
+  font-size: 30rpx;
+  color: #6B7280;
+  border-top: 1rpx solid #F3F4F6;
+  margin-top: 20rpx;
+}

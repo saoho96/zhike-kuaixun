@@ -1,0 +1,142 @@
+<!--pages/profile/profile.wxml - 个人中心-->
+<view class="page-container">
+  <!-- 未登录状态 -->
+  <view class="login-prompt" wx:if="{{!isLogin}}">
+    <image class="login-avatar" src="/assets/images/default-avatar.png" mode="aspectFill" />
+    <text class="login-title">登录后享受更多功能</text>
+    <text class="login-desc">收藏资讯·浏览记录·个性化推送</text>
+    <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
+      微信一键登录
+    </button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:if="{{isLogin}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <image class="user-avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="user-info">
+        <view class="user-name-row">
+          <text class="user-name">{{userInfo.nickname || '智科用户'}}</text>
+          <view class="vip-tag" wx:if="{{userInfo.is_vip === 1}}">
+            <text>VIP</text>
+          </view>
+        </view>
+        <text class="user-id">ID: {{userInfo.id || '--'}}</text>
+      </view>
+    </view>
+
+    <!-- 功能Tab -->
+    <view class="profile-tabs">
+      <view class="profile-tab {{activeTab === 'favorites' ? 'active' : ''}}" bindtap="onTabChange" data-tab="favorites">
+        <text>我的收藏</text>
+      </view>
+      <view class="profile-tab {{activeTab === 'history' ? 'active' : ''}}" bindtap="onTabChange" data-tab="history">
+        <text>浏览记录</text>
+      </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view class="list-area" wx:if="{{activeTab === 'favorites'}}">
+      <view
+        class="list-item"
+        wx:for="{{favorites}}"
+        wx:key="id"
+        bindtap="onItemTap"
+        data-id="{{item.id}}"
+      >
+        <text class="list-title text-ellipsis-2">{{item.title}}</text>
+        <text class="list-time">{{item.pub_time_formatted || ''}}</text>
+      </view>
+      <view class="empty-state" wx:if="{{!loading && favorites.length === 0}}">
+        <text class="empty-icon">📎</text>
+        <text class="empty-text">暂无收藏，去首页看看吧</text>
+      </view>
+    </view>
+
+    <!-- 浏览记录 -->
+    <view class="list-area" wx:if="{{activeTab === 'history'}}">
+      <view
+        class="list-item"
+        wx:for="{{history}}"
+        wx:key="id"
+        bindtap="onItemTap"
+        data-id="{{item.id}}"
+      >
+        <text class="list-title text-ellipsis-2">{{item.title}}</text>
+        <text class="list-time">{{item.pub_time_formatted || ''}}</text>
+      </view>
+      <view class="empty-state" wx:if="{{!loading && history.length === 0}}">
+        <text class="empty-icon">📜</text>
+        <text class="empty-text">暂无浏览记录</text>
+      </view>
+    </view>
+
+    <!-- 推送设置 -->
+    <view class="settings-section">
+      <view class="section-title">推送设置</view>
+      <view class="setting-item">
+        <text class="setting-label">早间推送（8:00）</text>
+        <switch checked="{{pushSettings.morning}}" bindchange="onPushToggle" data-type="morning" color="#2563EB" />
+      </view>
+      <view class="setting-item">
+        <text class="setting-label">晚间推送（19:00）</text>
+        <switch checked="{{pushSettings.evening}}" bindchange="onPushToggle" data-type="evening" color="#2563EB" />
+      </view>
+      <view class="setting-item">
+        <text class="setting-label">重大动态推送</text>
+        <switch checked="{{pushSettings.breaking}}" bindchange="onPushToggle" data-type="breaking" color="#2563EB" />
+      </view>
+    </view>
+
+    <!-- VIP会员 -->
+    <view class="vip-section" bindtap="onVipTap">
+      <view class="vip-left">
+        <text class="vip-icon">👑</text>
+        <view class="vip-info">
+          <text class="vip-title">开通VIP会员</text>
+          <text class="vip-desc">解锁全部专栏+无广告</text>
+        </view>
+      </view>
+      <text class="vip-arrow">›</text>
+    </view>
+
+    <!-- 其他设置 -->
+    <view class="other-section">
+      <view class="other-item" bindtap="onAboutTap">
+        <text class="other-label">关于我们</text>
+        <text class="other-arrow">›</text>
+      </view>
+      <view class="other-item" bindtap="onPrivacyTap">
+        <text class="other-label">隐私政策</text>
+        <text class="other-arrow">›</text>
+      </view>
+      <view class="other-item" bindtap="onClearCache">
+        <text class="other-label">清除缓存</text>
+        <text class="other-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- VIP开通面板 -->
+  <view class="vip-mask" wx:if="{{showVipPanel}}" bindtap="onCloseVip">
+    <view class="vip-panel" catchtap="">
+      <view class="vip-panel-title">开通VIP会员</view>
+      <view class="vip-plans">
+        <view class="vip-plan" bindtap="onVipSelect" data-plan="month">
+          <text class="plan-name">月度会员</text>
+          <text class="plan-price">¥9.9</text>
+          <text class="plan-unit">/月</text>
+        </view>
+        <view class="vip-plan recommend" bindtap="onVipSelect" data-plan="year">
+          <view class="plan-badge">推荐</view>
+          <text class="plan-name">年度会员</text>
+          <text class="plan-price">¥99</text>
+          <text class="plan-unit">/年</text>
+          <text class="plan-original">¥118.8</text>
+        </view>
+      </view>
+      <view class="vip-close" bindtap="onCloseVip">取消</view>
+    </view>
+  </view>
+</view>

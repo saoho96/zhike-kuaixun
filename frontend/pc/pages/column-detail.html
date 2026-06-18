@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">专栏文章 - 智科快讯</title>
+  <meta name="description" id="page-desc" content="">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+  .article-body img { max-width:100%; border-radius:8px; margin:12px 0; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><div class="logo-icon">智</div>智科快讯</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="news.html">科技资讯</a>
+      <a href="column.html" class="active">AI专栏</a>
+      <a href="about.html">关于我们</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" placeholder="搜索...">
+        <button id="search-btn" style="background:none;border:none;cursor:pointer;color:var(--primary);">搜索</button>
+      </div>
+      <button id="header-login-btn" class="btn btn-primary btn-sm">登录</button>
+      <div id="header-user-box" style="display:none;align-items:center;gap:8px;">
+        <span class="badge badge-vip member-badge" style="display:none;">VIP</span>
+        <span class="user-nick" style="font-size:14px;font-weight:600;cursor:pointer;" onclick="location.href='user.html'"></span>
+        <button id="logout-btn" class="btn btn-outline btn-sm">退出</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="margin-top:24px;">
+  <div class="page-layout">
+    <div class="main-content" id="article-wrap">
+      <div style="text-align:center;padding:80px;color:var(--text-muted);">加载中...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="card" style="padding:16px 18px;margin-bottom:16px;">
+        <div class="sidebar-header">📚 相关文章</div>
+        <div id="related-list"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2025 智科快讯</span>
+      <div><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="disclaimer.html">免责声明</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="login-modal" style="position:fixed;">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="login-panel">
+      <div class="modal-title">登录智科快讯</div>
+      <form id="login-form">
+        <div class="form-group"><label class="form-label">邮箱</label><input class="form-input" type="email" name="email" required></div>
+        <div class="form-group"><label class="form-label">密码</label><input class="form-input" type="password" name="password" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">登录</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">还没账号？<a id="to-register" style="color:var(--primary);cursor:pointer;">立即注册</a></p>
+    </div>
+    <div id="register-panel" style="display:none;">
+      <div class="modal-title">创建账号</div>
+      <form id="register-form">
+        <div class="form-group"><label class="form-label">昵称</label><input class="form-input" type="text" name="nickname"></div>
+        <div class="form-group"><label class="form-label">邮箱</label><input class="form-input" type="email" name="email" required></div>
+        <div class="form-group"><label class="form-label">密码</label><input class="form-input" type="password" name="password" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">注册</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">已有账号？<a id="to-login" style="color:var(--primary);cursor:pointer;">去登录</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script>
+const colId = new URLSearchParams(location.search).get('id');
+
+async function loadDetail() {
+  if (!colId) { location.href = 'column.html'; return; }
+  const res = await api('GET', `/columns/${colId}`);
+  if (res.code !== 0) {
+    document.getElementById('article-wrap').innerHTML = '<div class="empty-state"><div class="empty-state-icon">😢</div><div class="empty-state-title">文章不存在或已删除</div><a href="column.html" class="btn btn-primary" style="margin-top:16px;">返回专栏</a></div>';
+    return;
+  }
+  const c = res.data;
+  document.getElementById('page-title').textContent = `${c.title} - 智科快讯`;
+  document.getElementById('page-desc').content      = c.summary || c.title;
+
+  const wrap = document.getElementById('article-wrap');
+
+  let contentHtml = '';
+  if (c.is_locked) {
+    contentHtml = `
+      <div class="vip-gate">
+        <div class="vip-gate-icon">👑</div>
+        <div class="vip-gate-title">此文章为VIP专享内容</div>
+        <div class="vip-gate-desc">开通会员，解锁全部AI专栏干货、配套资料下载</div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="user.html#member" class="btn btn-primary">开通VIP · 月度¥9.9起</a>
+          ${!_user ? `<button class="btn btn-outline" onclick="showLogin()">登录查看</button>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    contentHtml = `<div class="article-body">${c.content || '<p style="color:var(--text-muted);">内容加载中...</p>'}</div>`;
+  }
+
+  wrap.innerHTML = `
+    <div class="breadcrumb">
+      <a href="../index.html">首页</a><span>/</span>
+      <a href="column.html">AI专栏</a><span>/</span>
+      <a href="column.html?cat=${c.category_slug}">${c.category_name}</a><span>/</span>
+      <span>${c.title}</span>
+    </div>
+
+    <div class="card" style="padding:32px;">
+      <div class="article-header">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          ${c.is_vip ? '<span class="badge badge-vip">👑 VIP专享</span>' : ''}
+          <span class="badge">${c.category_name}</span>
+        </div>
+        <h1 class="article-title">${c.title}</h1>
+        <div class="article-meta">
+          <span>✍️ 作者：<strong>${c.author}</strong></span>
+          <span>🕒 <strong>${new Date(c.published_at).toLocaleDateString('zh-CN')}</strong></span>
+          <span>👁 <strong>${numFormat(c.view_count)}</strong></span>
+          <span>❤️ <strong>${numFormat(c.like_count)}</strong></span>
+          <span>⭐ <strong>${numFormat(c.collect_count)}</strong></span>
+        </div>
+      </div>
+
+      ${c.cover_image ? `<div class="article-cover"><img src="${c.cover_image}" alt="${c.title}"></div>` : ''}
+      ${c.summary ? `<div style="background:var(--primary-light);border-left:4px solid var(--primary);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:24px;color:var(--text-secondary);line-height:1.7;">${c.summary}</div>` : ''}
+
+      ${contentHtml}
+
+      ${c.attachments && c.attachments.length && !c.is_locked ? `
+        <div style="margin-top:24px;padding:16px;background:var(--bg);border-radius:8px;">
+          <div style="font-weight:700;margin-bottom:12px;">📎 配套资料下载</div>
+          ${c.attachments.map(a => `
+            <a href="${a.file_url}" target="_blank" download style="display:flex;align-items:center;gap:8px;padding:10px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;transition:var(--transition);">
+              <span style="font-size:20px;">📄</span>
+              <span style="flex:1;">${a.file_name}</span>
+              <span style="font-size:12px;color:var(--text-muted);">${a.file_size}KB</span>
+            </a>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      ${c.keywords ? `
+        <div style="margin-top:20px;display:flex;gap:6px;flex-wrap:wrap;">
+          ${c.keywords.split(',').map(k => `<span class="badge" style="cursor:pointer;" onclick="location.href='column.html?keyword=${encodeURIComponent(k.trim())}'"># ${k.trim()}</span>`).join('')}
+        </div>
+      ` : ''}
+
+      <div style="display:flex;align-items:center;gap:10px;padding:20px 0;border-top:1px solid var(--border);margin-top:24px;flex-wrap:wrap;">
+        <button id="like-btn" class="btn btn-outline" onclick="toggleLike('column',${c.id},this)">❤️ 点赞 (${numFormat(c.like_count)})</button>
+        <button id="fav-btn" class="btn btn-outline" onclick="toggleFavorite('column',${c.id},this)">⭐ 收藏 (${numFormat(c.collect_count)})</button>
+        <button class="btn btn-outline" onclick="navigator.clipboard?.writeText(location.href);toast('链接已复制','success')">📤 分享</button>
+      </div>
+    </div>
+  `;
+
+  // 相关文章
+  if (c.related && c.related.length) {
+    document.getElementById('related-list').innerHTML = c.related.map(r => `
+      <div class="hot-item" onclick="location.href='column-detail.html?id=${r.id}'" style="cursor:pointer;">
+        <div style="flex:1;"><div style="font-size:13px;font-weight:500;line-height:1.4;">${r.title}</div></div>
+      </div>
+    `).join('');
+  }
+
+  recordHistory('column', colId);
+}
+
+loadDetail();
+</script>
+</body>
+</html>

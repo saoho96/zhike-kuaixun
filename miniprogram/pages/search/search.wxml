@@ -1,0 +1,68 @@
+<!--pages/search/search.wxml - 搜索页-->
+<view class="search-page">
+  <!-- 搜索栏 -->
+  <view class="search-header">
+    <view class="search-input-wrap">
+      <text class="s-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索AI科技资讯..."
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        focus="{{!keyword}}"
+      />
+      <text class="s-clear" wx:if="{{keyword}}" bindtap="onClear">✕</text>
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 热门搜索（未搜索时显示） -->
+  <view class="hot-section" wx:if="{{!searched}}">
+    <text class="hot-title">热门搜索</text>
+    <view class="hot-tags">
+      <view
+        class="hot-tag"
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        bindtap="onHotTap"
+        data-keyword="{{item}}"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="result-area" wx:if="{{searched}}">
+    <view class="result-count" wx:if="{{!loading && results.length > 0}}">
+      <text>找到 {{results.length}} 条结果</text>
+    </view>
+
+    <view
+      class="result-item"
+      wx:for="{{results}}"
+      wx:key="id"
+      bindtap="onResultTap"
+      data-id="{{item.id}}"
+      data-type="{{item.type || 'news'}}"
+    >
+      <text class="result-title text-ellipsis-2">{{item.title}}</text>
+      <text class="result-summary text-ellipsis-2">{{item.summary || ''}}</text>
+      <view class="result-meta">
+        <text class="result-source">{{item.source || '智科快讯'}}</text>
+        <text class="result-time">{{item.pub_time_formatted || ''}}</text>
+      </view>
+    </view>
+
+    <view class="loading-wrap" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">搜索中...</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && results.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">未找到相关结果，请尝试其他关键词</text>
+    </view>
+  </view>
+</view>

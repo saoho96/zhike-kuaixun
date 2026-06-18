@@ -1,0 +1,106 @@
+<!--pages/index/index.wxml - 首页-->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-inner">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索AI科技资讯...</text>
+    </view>
+  </view>
+
+  <!-- 重大动态滚动横幅 -->
+  <view class="breaking-bar" wx:if="{{breakingNews.length > 0}}">
+    <view class="breaking-label">
+      <text class="breaking-dot">●</text>
+      <text>重大动态</text>
+    </view>
+    <swiper class="breaking-swiper" vertical autoplay circular interval="3000" duration="500">
+      <swiper-item wx:for="{{breakingNews}}" wx:key="id" bindtap="onBreakingTap" data-id="{{item.id}}">
+        <text class="breaking-text text-ellipsis">{{item.title}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类标签栏 -->
+  <scroll-view class="category-bar" scroll-x enable-flex>
+    <view
+      class="category-item {{activeCategory === index ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="onCategoryTap"
+      data-index="{{index}}"
+    >
+      <text>{{item.name}}</text>
+      <view class="category-underline" wx:if="{{activeCategory === index}}"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 轮播图（置顶新闻） -->
+  <swiper class="banner-swiper" wx:if="{{banners.length > 0}}" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" autoplay circular interval="4000">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-id="{{item.id}}">
+      <image class="banner-img" src="{{item.cover || '/assets/images/default-cover.png'}}" mode="aspectFill" />
+      <view class="banner-title-mask">
+        <text class="banner-title text-ellipsis-2">{{item.title}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 新闻列表 -->
+  <view class="news-list">
+    <view
+      class="news-card card"
+      wx:for="{{newsList}}"
+      wx:key="id"
+      bindtap="onNewsTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 单图模式 -->
+      <view class="news-item-row" wx:if="{{item.cover}}">
+        <view class="news-content-flex">
+          <text class="news-title text-ellipsis-2">{{item.title}}</text>
+          <view class="news-meta">
+            <text class="news-source">{{item.source || '智科快讯'}}</text>
+            <text class="news-time">{{item.pub_time_formatted || item.pub_time}}</text>
+            <text class="news-views">{{item.view_count || 0}}阅读</text>
+          </view>
+        </view>
+        <image class="news-thumb" src="{{item.cover}}" mode="aspectFill" />
+      </view>
+      <!-- 无图模式 -->
+      <view class="news-item-noimg" wx:else>
+        <text class="news-title text-ellipsis-2">{{item.title}}</text>
+        <view class="news-meta">
+          <text class="news-source">{{item.source || '智科快讯'}}</text>
+          <text class="news-time">{{item.pub_time_formatted || item.pub_time}}</text>
+          <text class="news-views">{{item.view_count || 0}}阅读</text>
+        </view>
+      </view>
+      <!-- 重大动态标记 -->
+      <view class="breaking-badge" wx:if="{{item.is_breaking === 1}}">
+        <text>重大</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-more" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 没有更多 -->
+  <view class="no-more" wx:if="{{!hasMore && newsList.length > 0}}">
+    <text>— 已经到底了 —</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && newsList.length === 0}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无资讯，请稍后再试</text>
+  </view>
+
+  <!-- 回到顶部 -->
+  <view class="back-top {{showBackTop ? 'show' : ''}}" bindtap="onBackTop">
+    <text>↑</text>
+  </view>
+</view>

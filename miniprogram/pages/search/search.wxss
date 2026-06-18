@@ -1,0 +1,140 @@
+/* pages/search/search.wxss - 搜索页样式 */
+
+.search-page {
+  min-height: 100vh;
+  background: #F3F4F6;
+}
+
+/* 搜索头部 */
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 32rpx;
+  padding: 14rpx 24rpx;
+  margin-right: 16rpx;
+}
+
+.s-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.s-clear {
+  color: #9CA3AF;
+  font-size: 28rpx;
+  padding: 0 8rpx;
+}
+
+.search-btn {
+  color: #2563EB;
+  font-size: 30rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 热门搜索 */
+.hot-section {
+  padding: 32rpx 24rpx;
+}
+
+.hot-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.hot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.hot-tag {
+  background: #fff;
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #374151;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+/* 搜索结果 */
+.result-area {
+  padding: 16rpx 24rpx;
+}
+
+.result-count {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-bottom: 16rpx;
+}
+
+.result-item {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.result-title {
+  font-size: 30rpx;
+  color: #111827;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.result-summary {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.result-meta {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.result-source {
+  margin-right: 20rpx;
+  color: #2563EB;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid #E5E7EB;
+  border-top-color: #2563EB;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 12rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

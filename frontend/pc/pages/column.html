@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI技术专栏 - 智科快讯</title>
+  <meta name="description" content="智科快讯AI技术专栏，前沿大模型解读、技术方案、实操教程、行业动态">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><div class="logo-icon">智</div>智科快讯</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="news.html">科技资讯</a>
+      <a href="column.html" class="active">AI专栏</a>
+      <a href="column.html?cat=hands-on">实操教程</a>
+      <a href="about.html">关于我们</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" placeholder="搜索专栏...">
+        <button id="search-btn" style="background:none;border:none;cursor:pointer;color:var(--primary);">搜索</button>
+      </div>
+      <button id="header-login-btn" class="btn btn-primary btn-sm">登录</button>
+      <div id="header-user-box" style="display:none;align-items:center;gap:8px;">
+        <span class="badge badge-vip member-badge" style="display:none;">VIP</span>
+        <span class="user-nick" style="font-size:14px;font-weight:600;cursor:pointer;" onclick="location.href='user.html'"></span>
+        <button id="logout-btn" class="btn btn-outline btn-sm">退出</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 专栏Banner -->
+<div style="background:linear-gradient(135deg,#0f1a35,#1a3a8f,#1a6ef5);padding:36px 0;">
+  <div class="container" style="text-align:center;color:#fff;">
+    <h1 style="font-size:30px;font-weight:900;margin-bottom:10px;">🤖 AI技术专栏</h1>
+    <p style="color:rgba(255,255,255,0.8);font-size:16px;">前沿模型解读 · 技术方案 · 实操教程 · 行业动态</p>
+  </div>
+</div>
+
+<main class="container" style="margin-top:24px;">
+  <div class="breadcrumb">
+    <a href="../index.html">首页</a><span>/</span><span>AI技术专栏</span>
+  </div>
+
+  <!-- 分类标签 -->
+  <div class="category-tabs" id="cat-tabs" style="margin-bottom:24px;">
+    <div class="category-tab active" data-cat="0">全部</div>
+  </div>
+
+  <!-- VIP提示栏 -->
+  <div id="vip-hint" style="display:none;background:linear-gradient(90deg,#fffbf0,#fff8e8);border:1.5px solid #f7c541;border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:24px;">👑</span>
+      <div>
+        <div style="font-weight:700;font-size:15px;">开通VIP会员，解锁全部AI干货专栏</div>
+        <div style="font-size:13px;color:var(--text-secondary);">月度 ¥9.9 / 年度 ¥99，含配套资料下载</div>
+      </div>
+    </div>
+    <a href="user.html#member" class="btn btn-sm" style="background:linear-gradient(90deg,#f7c541,#f0a030);color:#fff;border:none;">立即开通</a>
+  </div>
+
+  <div class="page-layout">
+    <div class="main-content">
+      <div class="news-grid" id="column-grid">
+        <div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:span 2;">加载中...</div>
+      </div>
+      <div id="pagination"></div>
+    </div>
+    <aside class="sidebar">
+      <div class="card" style="padding:16px 18px;margin-bottom:16px;">
+        <div class="sidebar-header">📚 专栏分类</div>
+        <div id="cat-sidebar"></div>
+      </div>
+      <div class="card" style="padding:16px 18px;margin-bottom:16px;">
+        <div class="sidebar-header">🔥 热门文章</div>
+        <div id="hot-list"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2025 智科快讯</span>
+      <div><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="disclaimer.html">免责声明</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="login-modal" style="position:fixed;">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="login-panel">
+      <div class="modal-title">登录智科快讯</div>
+      <form id="login-form">
+        <div class="form-group"><label class="form-label">邮箱</label><input class="form-input" type="email" name="email" required></div>
+        <div class="form-group"><label class="form-label">密码</label><input class="form-input" type="password" name="password" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">登录</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">还没账号？<a id="to-register" style="color:var(--primary);cursor:pointer;">立即注册</a></p>
+    </div>
+    <div id="register-panel" style="display:none;">
+      <div class="modal-title">创建账号</div>
+      <form id="register-form">
+        <div class="form-group"><label class="form-label">昵称</label><input class="form-input" type="text" name="nickname"></div>
+        <div class="form-group"><label class="form-label">邮箱</label><input class="form-input" type="email" name="email" required></div>
+        <div class="form-group"><label class="form-label">密码</label><input class="form-input" type="password" name="password" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">注册</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">已有账号？<a id="to-login" style="color:var(--primary);cursor:pointer;">去登录</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script>
+let page = 1, catId = 0;
+const urlCat = new URLSearchParams(location.search).get('cat');
+
+async function loadCategories() {
+  const res = await api('GET', '/categories');
+  if (res.code !== 0) return;
+  const tabs    = document.getElementById('cat-tabs');
+  const sidebar = document.getElementById('cat-sidebar');
+  res.data.columns.forEach(cat => {
+    const el = document.createElement('div');
+    el.className = 'category-tab';
+    el.dataset.cat  = cat.id;
+    el.dataset.slug = cat.slug;
+    el.textContent  = cat.name;
+    el.addEventListener('click', () => {
+      catId = cat.id; page = 1;
+      document.querySelectorAll('#cat-tabs .category-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      loadColumns();
+    });
+    tabs.appendChild(el);
+    if (urlCat && cat.slug === urlCat) setTimeout(() => el.click(), 100);
+
+    // 侧边栏分类
+    const sEl = document.createElement('div');
+    sEl.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;';
+    sEl.innerHTML = `<span>${cat.name}</span><span style="color:var(--text-muted);">→</span>`;
+    sEl.addEventListener('click', () => el.click());
+    sidebar.appendChild(sEl);
+  });
+}
+
+async function loadColumns() {
+  const grid = document.getElementById('column-grid');
+  grid.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:span 2;">加载中...</div>';
+
+  const params = new URLSearchParams({ page, page_size: 9 });
+  if (catId) params.set('category_id', catId);
+  const res = await api('GET', '/columns?' + params.toString());
+  if (res.code !== 0) { grid.innerHTML = '<div style="text-align:center;padding:60px;grid-column:span 2;">加载失败</div>'; return; }
+
+  const { items, total_pages } = res.data;
+  if (!items.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:span 2;"><div class="empty-state-icon">📝</div><div class="empty-state-title">该分类暂无文章</div></div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(c => `
+    <div class="card column-card" onclick="location.href='column-detail.html?id=${c.id}'" style="cursor:pointer;">
+      <div class="column-card-cover">
+        ${c.cover_image ? `<img src="${c.cover_image}" alt="${c.title}" loading="lazy">` : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#0f1a35,#1a6ef5);display:flex;align-items:center;justify-content:center;font-size:36px;">🤖</div>`}
+        ${c.is_vip ? '<span class="column-card-vip-tag">👑 VIP专享</span>' : ''}
+      </div>
+      <div class="column-card-body">
+        <span class="badge" style="align-self:flex-start;">${c.category_name||'AI专栏'}</span>
+        <div class="column-card-title">${c.title}</div>
+        <div class="column-card-summary">${c.summary||''}</div>
+        <div class="column-card-footer">
+          <span>✍️ ${c.author}</span>
+          <span>👁 ${numFormat(c.view_count)} · ❤️ ${numFormat(c.like_count)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderPagination(document.getElementById('pagination'), page, total_pages, (p) => {
+    page = p; loadColumns();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+async function loadHot() {
+  const res = await api('GET', '/columns?page_size=6');
+  if (res.code !== 0) return;
+  document.getElementById('hot-list').innerHTML = res.data.items.slice(0,6).map((c,i) => `
+    <div class="hot-item" onclick="location.href='column-detail.html?id=${c.id}'" style="cursor:pointer;">
+      <span class="hot-rank ${i<3?'top'+(i+1):''}">${i+1}</span>
+      <span class="hot-title">${c.title}</span>
+    </div>
+  `).join('');
+}
+
+// 显示VIP提示（未登录或非会员）
+setTimeout(() => {
+  if (!_user || !_user.is_member) {
+    document.getElementById('vip-hint').style.display = 'flex';
+  }
+}, 500);
+
+loadCategories();
+loadColumns();
+loadHot();
+</script>
+</body>
+</html>

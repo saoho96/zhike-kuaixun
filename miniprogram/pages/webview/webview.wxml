@@ -1,0 +1,8 @@
+<!--pages/webview/webview.wxml - 网页视图-->
+<view class="webview-page">
+  <web-view wx:if="{{url}}" src="{{url}}" binderror="onError" />
+  <view class="empty-state" wx:if="{{!url}}">
+    <text class="empty-icon">⚠️</text>
+    <text class="empty-text">链接地址无效</text>
+  </view>
+</view>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="智科快讯 - 科技资讯与AI技术科普双端平台，每日精选科技动态、AI前沿技术、开源项目资讯">
+  <meta name="keywords" content="科技资讯,AI技术,人工智能,大模型,开源项目,机器学习,深度学习">
+  <meta name="robots" content="index,follow">
+  <title>智科快讯 - 科技资讯·AI技术·实时快讯</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="canonical" href="https://your-domain.com/">
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon">智</div>
+      智科快讯
+    </a>
+    <nav class="nav">
+      <a href="/" class="active">首页</a>
+      <a href="pages/news.html">科技资讯</a>
+      <a href="pages/column.html">AI专栏</a>
+      <a href="pages/column.html?cat=hands-on">实操教程</a>
+      <a href="pages/about.html">关于我们</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" placeholder="搜索资讯、技术...">
+        <button id="search-btn" style="background:none;border:none;cursor:pointer;color:var(--primary);">搜索</button>
+      </div>
+      <button id="header-login-btn" class="btn btn-primary btn-sm">登录</button>
+      <div id="header-user-box" style="display:none;align-items:center;gap:8px;">
+        <span class="badge badge-vip member-badge" style="display:none;">VIP</span>
+        <span class="user-nick" style="font-size:14px;font-weight:600;cursor:pointer;" onclick="location.href='pages/user.html'"></span>
+        <button id="logout-btn" class="btn btn-outline btn-sm">退出</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero区域 ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1 class="hero-title">每日精选<span>科技资讯</span><br>AI技术前沿一站掌握</h1>
+      <p class="hero-desc">聚合机器之心、量子位、36氪等顶级媒体，每2小时自动更新<br>覆盖AI大模型、开源动态、产业政策、实操教程</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="pages/news.html" class="btn btn-primary">查看今日快讯</a>
+        <a href="pages/column.html" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);">AI技术专栏</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" id="stat-news">--</span><span class="hero-stat-label">篇资讯</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="stat-columns">--</span><span class="hero-stat-label">篇专栏</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">每2h</span><span class="hero-stat-label">自动更新</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 主内容区 ===== -->
+<main class="container">
+
+  <!-- 重大动态横幅 -->
+  <div class="breaking-banner" id="breaking-banner" style="display:none;">
+    <span class="breaking-label">🔥 重大动态</span>
+    <div class="breaking-scroll">
+      <div class="breaking-items" id="breaking-items"></div>
+    </div>
+  </div>
+
+  <!-- 分类筛选 -->
+  <div style="margin-bottom:20px;">
+    <div class="category-tabs" id="category-tabs">
+      <div class="category-tab active" data-cat="0">全部</div>
+    </div>
+  </div>
+
+  <div class="page-layout">
+    <!-- 主内容 -->
+    <div class="main-content">
+      <!-- 今日快讯 - 卡片网格 -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">今日快讯</h2>
+          <a href="pages/news.html" class="section-more">查看更多 →</a>
+        </div>
+        <div class="news-grid" id="top-news-grid">
+          <!-- 动态填充 -->
+          <div class="card news-grid-card skeleton-card" style="height:280px;"></div>
+          <div class="card news-grid-card skeleton-card" style="height:280px;"></div>
+          <div class="card news-grid-card skeleton-card" style="height:280px;"></div>
+        </div>
+      </div>
+
+      <!-- 广告位 -->
+      <div class="ad-banner" id="ad-banner-top">广告位招租 - 百度联盟</div>
+
+      <!-- 最新资讯列表 -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">最新资讯</h2>
+          <a href="pages/news.html" class="section-more">查看全部 →</a>
+        </div>
+        <div id="news-list" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- 动态填充 -->
+        </div>
+        <div id="news-pagination"></div>
+      </div>
+
+      <!-- AI技术专栏 -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">AI技术专栏</h2>
+          <a href="pages/column.html" class="section-more">查看全部 →</a>
+        </div>
+        <div class="news-grid" id="column-grid">
+          <!-- 动态填充 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="card sidebar-section" style="padding:16px 18px;">
+        <div class="sidebar-header">🔥 热门资讯</div>
+        <div id="hot-news-list"></div>
+      </div>
+      <div class="card sidebar-section" style="padding:16px 18px;margin-top:16px;">
+        <div class="sidebar-header">📚 推荐专栏</div>
+        <div id="hot-column-list"></div>
+      </div>
+      <!-- 侧边广告 -->
+      <div style="margin-top:16px;background:#f5f7fa;border:1px dashed var(--border);border-radius:10px;height:300px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px;">广告位 300×300</div>
+    </aside>
+  </div>
+
+</main>
+
+<!-- ===== 底部 ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;margin-bottom:10px;">
+          <div class="logo-icon">智</div> 智科快讯
+        </div>
+        <p>专注科技资讯与AI技术科普，每日精选行业动态<br>聚合多方权威媒体，让你不错过任何科技大事</p>
+      </div>
+      <div class="footer-col">
+        <h4>内容分类</h4>
+        <ul>
+          <li><a href="pages/news.html?cat=ai-tech">AI技术</a></li>
+          <li><a href="pages/news.html?cat=tech-general">通用科技</a></li>
+          <li><a href="pages/news.html?cat=open-source">开源动态</a></li>
+          <li><a href="pages/news.html?cat=industry-news">产业新闻</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>AI专栏</h4>
+        <ul>
+          <li><a href="pages/column.html?cat=frontier-models">前沿模型</a></li>
+          <li><a href="pages/column.html?cat=tech-solutions">技术方案</a></li>
+          <li><a href="pages/column.html?cat=hands-on">实操教程</a></li>
+          <li><a href="pages/column.html?cat=industry-trend">行业动态</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="pages/about.html">关于智科快讯</a></li>
+          <li><a href="pages/privacy.html">隐私政策</a></li>
+          <li><a href="pages/terms.html">用户协议</a></li>
+          <li><a href="pages/disclaimer.html">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 智科快讯 · 科技资讯AI技术平台 · <span id="footer-icp"></span></span>
+      <div>
+        <a href="pages/privacy.html">隐私政策</a>
+        <a href="pages/terms.html">用户协议</a>
+        <a href="pages/disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 登录弹窗 ===== -->
+<div class="modal-overlay" id="login-modal" style="position:fixed;">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="login-panel">
+      <div class="modal-title">欢迎回来</div>
+      <div class="modal-sub">登录智科快讯，享受个性化资讯推送</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">邮箱</label>
+          <input class="form-input" type="email" name="email" placeholder="请输入邮箱" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">密码</label>
+          <input class="form-input" type="password" name="password" placeholder="请输入密码" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">登录</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+        还没账号？<a id="to-register" style="color:var(--primary);cursor:pointer;">立即注册</a>
+      </p>
+    </div>
+    <div id="register-panel" style="display:none;">
+      <div class="modal-title">创建账号</div>
+      <div class="modal-sub">加入智科快讯，开启AI时代信息流</div>
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label">昵称</label>
+          <input class="form-input" type="text" name="nickname" placeholder="给自己取个名字">
+        </div>
+        <div class="form-group">
+          <label class="form-label">邮箱</label>
+          <input class="form-input" type="email" name="email" placeholder="请输入邮箱" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">密码（6位以上）</label>
+          <input class="form-input" type="password" name="password" placeholder="请设置密码" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">注册</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+        已有账号？<a id="to-login" style="color:var(--primary);cursor:pointer;">去登录</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+// ===== 首页逻辑 =====
+let currentPage = 1;
+let currentCat  = 0;
+
+async function loadCategories() {
+  const res = await api('GET', '/categories');
+  if (res.code !== 0) return;
+  const tabs = document.getElementById('category-tabs');
+  res.data.news.forEach(cat => {
+    const el = document.createElement('div');
+    el.className = 'category-tab';
+    el.dataset.cat = cat.id;
+    el.textContent = cat.name;
+    el.addEventListener('click', () => switchCat(cat.id, el));
+    tabs.appendChild(el);
+  });
+}
+
+function switchCat(catId, el) {
+  currentCat  = catId;
+  currentPage = 1;
+  document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  loadNewsList();
+}
+
+// 置顶新闻网格
+async function loadTopNews() {
+  const res = await api('GET', '/news/top');
+  const grid = document.getElementById('top-news-grid');
+  if (res.code !== 0 || !res.data.length) {
+    grid.innerHTML = '<div style="color:var(--text-muted);font-size:14px;grid-column:span 3;text-align:center;padding:40px">暂无置顶资讯</div>';
+    return;
+  }
+  grid.innerHTML = res.data.slice(0,3).map(n => `
+    <div class="card news-grid-card" onclick="location.href='pages/news-detail.html?id=${n.id}'">
+      <div class="news-grid-cover">
+        ${n.cover_image
+          ? `<img src="${n.cover_image}" alt="${n.title}" loading="lazy">`
+          : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#e8f0ff,#c8d8ff);display:flex;align-items:center;justify-content:center;font-size:32px;">📰</div>`
+        }
+      </div>
+      <div class="news-grid-body">
+        <div style="display:flex;gap:6px;align-items:center;">
+          ${n.is_breaking ? '<span class="badge badge-breaking">🔴 重大</span>' : ''}
+          <span class="badge">${n.source_name || '资讯'}</span>
+        </div>
+        <div class="news-grid-title">${n.title}</div>
+        <div class="news-grid-footer">
+          <span>🕒 ${timeAgo(n.published_at)}</span>
+          <a href="${n.source_url||'#'}" target="_blank" onclick="event.stopPropagation()" style="color:var(--primary);font-size:11px;">查看原文 ↗</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 重大动态滚动
+async function loadBreaking() {
+  const res = await api('GET', '/news/breaking');
+  if (res.code !== 0 || !res.data.length) return;
+  const banner = document.getElementById('breaking-banner');
+  const items  = document.getElementById('breaking-items');
+  banner.style.display = 'flex';
+  const html = res.data.map(n =>
+    `<span class="breaking-item" onclick="location.href='pages/news-detail.html?id=${n.id}'">🔴 ${n.title}</span>`
+  ).join('');
+  // 复制一份实现无缝滚动
+  items.innerHTML = html + html;
+}
+
+// 新闻列表
+async function loadNewsList() {
+  const list = document.getElementById('news-list');
+  list.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:40px;">加载中...</div>';
+  const qs  = currentCat ? `?category_id=${currentCat}&page=${currentPage}` : `?page=${currentPage}`;
+  const res = await api('GET', `/news${qs}`);
+  if (res.code !== 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-title">暂无资讯</div></div>';
+    return;
+  }
+  const { items, total_pages } = res.data;
+  list.innerHTML = items.map(n => `
+    <div class="card news-card" onclick="location.href='pages/news-detail.html?id=${n.id}'" style="cursor:pointer;">
+      <div class="news-card-cover">
+        ${n.cover_image
+          ? `<img src="${n.cover_image}" alt="${n.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`
+          : `<div class="news-card-cover-placeholder">📰</div>`
+        }
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-meta">
+          ${n.is_breaking ? '<span class="badge badge-breaking">🔴 重大</span>' : ''}
+          ${n.is_top ? '<span class="badge badge-accent">📌 置顶</span>' : ''}
+          <span class="badge">${n.category_name || '资讯'}</span>
+        </div>
+        <div class="news-card-title">${n.title}</div>
+        <div class="news-card-summary">${n.summary || '点击查看详情'}</div>
+        <div class="news-card-footer">
+          <div class="news-meta-info">
+            <span>📰 ${n.source_name}</span>
+            <span>🕒 ${timeAgo(n.published_at)}</span>
+            <span>👁 ${numFormat(n.view_count)}</span>
+          </div>
+          <div class="news-actions">
+            <button class="action-btn" onclick="event.stopPropagation();toggleLike('news',${n.id},this)">
+              ❤️ <span class="like-count">${numFormat(n.like_count)}</span>
+            </button>
+            <button class="action-btn" onclick="event.stopPropagation();toggleFavorite('news',${n.id},this)">⭐ 收藏</button>
+            <a class="action-btn" href="${n.source_url}" target="_blank" onclick="event.stopPropagation()">🔗 原文</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderPagination(document.getElementById('news-pagination'), currentPage, total_pages, (p) => {
+    currentPage = p;
+    loadNewsList();
+    window.scrollTo({ top: document.getElementById('news-list').offsetTop - 80, behavior: 'smooth' });
+  });
+}
+
+// 热门资讯（侧边栏）
+async function loadHotNews() {
+  const res = await api('GET', '/news?page_size=8&page=1');
+  if (res.code !== 0) return;
+  const el = document.getElementById('hot-news-list');
+  el.innerHTML = res.data.items.slice(0,8).map((n, i) => `
+    <div class="hot-item" onclick="location.href='pages/news-detail.html?id=${n.id}'" style="cursor:pointer;">
+      <span class="hot-rank ${i<3?'top'+(i+1):''}">${i+1}</span>
+      <span class="hot-title">${n.title}</span>
+    </div>
+  `).join('');
+}
+
+// AI专栏推荐
+async function loadColumnGrid() {
+  const res = await api('GET', '/columns?page_size=3');
+  const grid = document.getElementById('column-grid');
+  if (res.code !== 0 || !res.data.items.length) {
+    grid.innerHTML = '<div style="color:var(--text-muted);grid-column:span 3;text-align:center;padding:40px;">专栏文章即将上线</div>';
+    return;
+  }
+  grid.innerHTML = res.data.items.map(c => `
+    <div class="card column-card" onclick="location.href='pages/column-detail.html?id=${c.id}'" style="cursor:pointer;">
+      <div class="column-card-cover">
+        ${c.cover_image ? `<img src="${c.cover_image}" alt="${c.title}" loading="lazy">` : ''}
+        ${c.is_vip ? '<span class="column-card-vip-tag">👑 VIP</span>' : ''}
+      </div>
+      <div class="column-card-body">
+        <span class="badge" style="align-self:flex-start;">${c.category_name||'AI专栏'}</span>
+        <div class="column-card-title">${c.title}</div>
+        <div class="column-card-summary">${c.summary||''}</div>
+        <div class="column-card-footer">
+          <span>✍️ ${c.author}</span>
+          <span>👁 ${numFormat(c.view_count)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 统计数据
+async function loadStats() {
+  const res = await api('GET', '/admin/stats').catch(()=>null);
+  if (res?.code === 0) {
+    document.getElementById('stat-news').textContent    = (res.data.total_news || '8000') + '+';
+    document.getElementById('stat-columns').textContent = (res.data.total_columns || '200') + '+';
+  } else {
+    document.getElementById('stat-news').textContent    = '8000+';
+    document.getElementById('stat-columns').textContent = '200+';
+  }
+}
+
+// 初始化首页
+async function initHome() {
+  loadStats();
+  loadCategories();
+  loadTopNews();
+  loadBreaking();
+  loadNewsList();
+  loadHotNews();
+  loadColumnGrid();
+}
+
+initHome();
+</script>
+</body>
+</html>
